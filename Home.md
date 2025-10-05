@@ -1,83 +1,55 @@
-# Agent Orchestrator
-
-A sophisticated Python-based automation framework for orchestrating AI-powered development workflows, from planning and implementation to testing, code review, and deployment.
-
-## Overview
-
-Agent Orchestrator is an intelligent workflow automation system designed to manage end-to-end software development lifecycle (SDLC) tasks. It coordinates multiple specialized AI agents to autonomously handle GitHub issues, generate code, run tests, perform code reviews, manage pull requests, and maintain technical documentation—all through configurable YAML-based workflows.
+# Home
+## Project Snapshot
+This repository delivers a Python-based SDLC agent orchestrator that chains planning, coding, testing, review, and documentation agents into repeatable workflows. It drives AI-assisted software delivery by coordinating prompt templates, run-report contracts, and workflow definitions. The stack centers on Python 3.10+, YAML workflow specs, and pluggable wrappers for Anthropic Claude and OpenAI Codex CLIs.
 
 ## Key Features
+- File-driven workflow engine that persists state, artifacts, and run reports for every iteration.
+- Modular agent wrappers that abstract Claude and Codex command-line integrations with shared execution templates.
+- Rich prompt library covering planning, coding, QA, documentation, and review scenarios.
+- Gate and loop-back controls that enforce quality checks, manual interventions, and retry policies.
+- Comprehensive test suite spanning orchestrator logic, report ingestion, notifications, and shell scripts.
 
-### Workflow Orchestration
-- **Multi-Agent Coordination**: Orchestrates specialized agents for planning, coding, testing, reviewing, and deployment
-- **Flexible Workflows**: YAML-based workflow definitions supporting sequential and conditional task execution
-- **State Management**: Persistent state tracking with artifact generation and detailed execution logs
-- **Git Worktree Integration**: Isolated development environments for parallel workflow execution
+## Architecture Highlights
+- Orchestrator core (`orchestrator.py`) manages dependency graphs, gating, retries, and state persistence under `.agents/runs/<run_id>/`.
+- YAML-defined workflows, reusable prompt templates, and thin CLI wrappers delineate responsibilities across runner, reporting, gating, and notification subsystems.
 
-### Development Automation
-- **Issue-Driven Development**: Automatically fetches GitHub issues, generates implementation plans, and creates pull requests
-- **Intelligent Code Review**: Automated code quality analysis and review comment generation
-- **Test Management**: Coverage analysis, test generation, flaky test detection, and test quarantine management
-- **PR Lifecycle**: Automated PR creation, review handling, fixing issues, and merging
+## Important Directories
+- `src/agent_orchestrator/`: Core package with orchestrator engine, CLI entry point, state management, reporting, gating, and utilities.
+- `src/agent_orchestrator/workflows/`: Reference workflow definitions covering end-to-end SDLC loops, backlog mining, issue triage, and coverage repairs.
+- `src/agent_orchestrator/prompts/`: Canonical agent prompt templates for each pipeline phase and specialized roles.
+- `src/agent_orchestrator/wrappers/`: Adapter scripts that launch Claude or Codex binaries with standardized arguments.
+- `tests/`: Pytest coverage for orchestrator behavior, wrappers, notifications, workflow execution, and utility scripts.
+- `docs/`: Supplemental documentation, including the persisted state file schema and operational guides.
 
-### Quality & Maintenance
-- **Coverage Analysis**: Identifies coverage gaps and generates targeted tests to improve code coverage
-- **Tech Debt Mining**: Analyzes codebase for technical debt and generates actionable backlog items
-- **Flaky Test Detection**: CI history analysis to identify and remediate unreliable tests
-- **Documentation Updates**: Automatic documentation generation and synchronization
+## Getting Started
+### Prerequisites
+- Python 3.10+ with `venv` support and pip.
+- Git for cloning this repository and target projects.
+- Access to an AI agent binary (`claude` CLI or `codex` exec) on the system PATH.
+- Optional: PATH or environment variables pointing to custom agent executables.
 
-### Observability
-- **Comprehensive Reporting**: JSON and Markdown reports for every workflow execution
-- **Email Notifications**: Configurable SMTP-based notifications for workflow events
-- **Execution Logs**: Detailed logs for debugging and audit trails
-- **Artifact Management**: Structured storage of plans, reviews, and PR metadata
+### Setup
+1. Clone the repo, create a virtual environment, and install dependencies:
+   ```bash
+   git clone <repo-url>
+   cd agent_orchestrator
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   pip install -e .
+   ```
+2. Verify agent binaries and run orchestration workflows or tests:
+   ```bash
+   claude --version  # or codex --version
+   python -m agent_orchestrator.cli run \
+     --repo /path/to/target \
+     --workflow src/agent_orchestrator/workflows/workflow.yaml \
+     --wrapper src/agent_orchestrator/wrappers/claude_wrapper.py
+   pytest
+   ```
 
-## Architecture
-
-The system is built around a modular architecture with the following core components:
-
-- **Runner**: Executes individual workflow tasks with retry logic and state persistence
-- **Orchestrator**: Coordinates multi-task workflows with dependency management
-- **Workflow Engine**: Parses YAML workflow definitions and manages execution flow
-- **State Manager**: Handles persistent state and artifact storage across workflow runs
-- **Git Worktree Manager**: Creates and manages isolated Git worktrees for parallel execution
-- **Notification System**: Delivers workflow status updates via email
-- **AI Wrappers**: Interfaces with Claude and other AI models for agent execution
-
-### Workflow Types
-
-| Workflow | Purpose |
-|----------|---------|
-| `workflow.yaml` | Standard development workflow (issue → code → test → review → merge) |
-| `workflow_github_issue.yaml` | GitHub issue-driven development automation |
-| `workflow_issue_driven.yaml` | Alternative issue processing workflow |
-| `workflow_pr_review_fix.yaml` | PR review and fix iteration loop |
-| `workflow_code_review_loop.yaml` | Continuous code quality monitoring |
-| `workflow_coverage_gap_filler.yaml` | Test coverage improvement automation |
-| `workflow_flaky_test_doctor.yaml` | Flaky test detection and remediation |
-| `workflow_backlog_miner.yaml` | Technical debt and backlog generation |
-| `workflow_todo_issue_sync.yaml` | TODO comment to GitHub issue synchronization |
-| `lightweight_workflow.yaml` | Simplified workflow for quick tasks |
-
-## Quick Links
-
-- **[Project Setup & Installation](Setup.md)** - Get started with Agent Orchestrator
-- **[Workflow Configuration](Workflows.md)** - Learn how to define and customize workflows
-- **[Agent Prompts Reference](Agents.md)** - Documentation for all available agents
-- **[State & Artifacts](State-Management.md)** - Understanding state files and artifacts
-- **[Notification Configuration](Notifications.md)** - Configure email alerts
-- **[Development Guide](Development.md)** - Contributing and extending the framework
-- **[API Reference](API-Reference.md)** - Detailed API documentation
-- **[Troubleshooting](Troubleshooting.md)** - Common issues and solutions
-
-## Use Cases
-
-- **Autonomous Issue Resolution**: Automatically process GitHub issues from planning to PR merge
-- **Continuous Quality Improvement**: Maintain code coverage, reduce tech debt, fix flaky tests
-- **PR Review Automation**: Review incoming PRs and provide actionable feedback
-- **Documentation Maintenance**: Keep documentation in sync with code changes
-- **Backlog Management**: Mine codebase for improvements and maintain organized backlogs
-
-## Project Status
-
-Agent Orchestrator is under active development with a comprehensive test suite and CI/CD pipeline. See [CHANGELOG.md](CHANGELOG.md) for recent updates and [backlog/TODO.md](backlog/TODO.md) for planned features.
+## Documentation Links
+- [Architecture](Architecture.md) – High-level overview of orchestrator responsibilities, process flow, and component interactions.
+- [SDLC Orchestrator Guide](sdlc_agents_orchestrator_guide.md) – Detailed walkthrough of agent contracts, workflow patterns, and operational guidance.
+- [State File Schema](docs/state_file_schema.md) – Schema reference for persisted run state, including fields, lifecycle, and troubleshooting tips.
+- [Agent Catalog](AGENTS.md) – Summary of supported agent roles and how they participate in orchestrated workflows.
