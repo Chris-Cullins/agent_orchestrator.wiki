@@ -1,5 +1,6 @@
 * [[Home]]
 * [[Architecture]]
+* [[Agent Wrapper]]
 * [[CLI Entry]]
 * [[Orchestrator]]
 * [[Task Runner]]
