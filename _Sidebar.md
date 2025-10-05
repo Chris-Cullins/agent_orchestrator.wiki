@@ -2,6 +2,7 @@
 * [[Architecture]]
 * [[Agent Wrapper]]
 * [[CLI Entry]]
+* [[Git Worktree]]
 * [[Orchestrator]]
 * [[Task Runner]]
 * [[Workflow Engine]]
