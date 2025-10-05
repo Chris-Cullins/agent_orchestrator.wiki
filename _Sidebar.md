@@ -1,4 +1,5 @@
 * [[Home]]
 * [[Architecture]]
 * [[Execution Pipeline]]
+* [[Workflow Definition Prompting]]
 * [[Workflow Orchestration Core]]
