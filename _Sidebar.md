@@ -1,5 +1,6 @@
 * [[Home]]
 * [[Architecture]]
 * [[Execution Pipeline]]
+* [[State Reporting Notifications]]
 * [[Workflow Definition Prompting]]
 * [[Workflow Orchestration Core]]
