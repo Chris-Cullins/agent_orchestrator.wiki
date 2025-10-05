@@ -5,6 +5,7 @@
 * [[Artifact Store]]
 * [[CLI Entry]]
 * [[Git Worktree]]
+* [[Notifications]]
 * [[Orchestrator]]
 * [[State Manager]]
 * [[Task Runner]]
