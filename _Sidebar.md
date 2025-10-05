@@ -1,6 +1,7 @@
 * [[Home]]
 * [[Architecture]]
 * [[Agent Wrapper]]
+* [[AI Model API]]
 * [[CLI Entry]]
 * [[Git Worktree]]
 * [[Orchestrator]]
