@@ -6,5 +6,6 @@
 * [[CLI Entry]]
 * [[Git Worktree]]
 * [[Orchestrator]]
+* [[State Manager]]
 * [[Task Runner]]
 * [[Workflow Engine]]
