@@ -1,2 +1,3 @@
 * [[Home]]
 * [[Architecture]]
+* [[CLI Entry]]
